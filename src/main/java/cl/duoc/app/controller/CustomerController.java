@@ -5,9 +5,7 @@ import cl.duoc.app.service.CustomerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +36,15 @@ public class CustomerController {
             return new ResponseEntity<>(customer, HttpStatus.OK);
         } else {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @PostMapping("/customer")
+    public ResponseEntity<String> createCustomer(@RequestBody Customer customer) {
+        if (customer.getDni().equals("") || customer.getDni() == null) {
+            return new ResponseEntity<>("El DNI no debe estar vacío", HttpStatus.BAD_REQUEST);
+        } else {
+            return new ResponseEntity<>("Customer creado", HttpStatus.CREATED);
         }
     }
 
