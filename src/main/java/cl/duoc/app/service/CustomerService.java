@@ -24,4 +24,20 @@ public class CustomerService {
         return  customerList;
     }
 
+    public Customer getCustomer () {
+        Customer customer = new Customer(1, "1-1", "Juan 1");
+
+        return customer;
+    }
+
+    public Customer getCustomerById (int id) {
+        if (id == 1) {
+            return new Customer(1, "1-1", "Juan 1");
+        } else if (id == 2) {
+            return new Customer(2, "1-2", "Juan 2");
+        } else {
+            return null;
+        }
+    }
+
 }
